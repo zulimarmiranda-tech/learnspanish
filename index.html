@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learn Spanish PR — Spanish Classes with a Puerto Rican Twist</title>
+<meta name="description" content="Friendly, personalized Spanish classes taught by a native Puerto Rican — private lessons, group classes, self-paced courses, and class packs. ¡Wepa!" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffaf2;                /* warm cream */
+    --bg-alt: #fff0e6;
+    --ink: #0a1d3a;               /* deep PR flag blue, almost navy */
+    --ink-soft: #5a6a83;
+    --accent: #d62828;            /* Puerto Rican flag red */
+    --accent-dark: #a91d1d;
+    --accent-soft: #ffd4d4;
+    --blue: #0050a4;              /* PR flag blue */
+    --blue-dark: #003a7a;
+    --yellow: #f2b134;            /* tropical sun */
+    --card: #ffffff;
+    --shadow: 0 10px 30px rgba(10, 29, 58, 0.1);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 0.4em; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 0.6em; }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; color: var(--ink-soft); }
+  a { color: var(--accent-dark); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,248,241,0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid rgba(70,30,10,0.06);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto;
+  }
+  .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  .nav-links a:hover { color: var(--accent-dark); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero {
+    padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 4rem);
+    background:
+      radial-gradient(circle at 85% 20%, var(--accent-soft) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, #cfe1ff 0%, transparent 45%),
+      var(--bg);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .pill {
+    display: inline-block; background: var(--accent-soft); color: var(--accent-dark);
+    font-weight: 600; font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 999px;
+    margin-bottom: 1.2rem;
+  }
+  .hero p.lead { font-size: 1.15rem; max-width: 520px; }
+  .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .btn {
+    display: inline-block; padding: 0.85rem 1.5rem; border-radius: 999px;
+    font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
+    border: none; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary { background: var(--accent); color: white; box-shadow: 0 6px 20px rgba(232,93,59,0.35); }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  .hero-art {
+    aspect-ratio: 1/1; border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--yellow) 55%, var(--blue) 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .hero-art::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 30%),
+      radial-gradient(circle at 70% 70%, rgba(0,0,0,0.08) 0%, transparent 40%);
+  }
+  .hero-art-text {
+    position: relative; font-family: 'Fraunces', serif; font-size: clamp(3rem, 8vw, 5rem);
+    color: white; font-weight: 700; text-align: center; line-height: 1; padding: 1rem;
+  }
+  .hero-art-text small { display: block; font-size: 0.3em; font-weight: 500; letter-spacing: 0.2em; margin-top: 0.5em; opacity: 0.9; }
+
+  /* SECTIONS */
+  section { padding: clamp(3rem, 7vw, 5rem) 0; }
+  .section-alt { background: var(--bg-alt); }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 2.5rem; }
+  .section-head .pill { background: white; }
+
+  /* CARDS */
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 1.8rem;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(70,30,10,0.12); }
+  .card.featured { border: 2px solid var(--accent); }
+  .card.featured::before {
+    content: "Most popular"; position: absolute; top: 1rem; right: 1rem;
+    background: var(--accent); color: white; font-size: 0.7rem; font-weight: 600;
+    padding: 0.25rem 0.7rem; border-radius: 999px; letter-spacing: 0.03em;
+  }
+  .card-emoji { font-size: 2rem; margin-bottom: 0.8rem; }
+  .price { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--ink); margin: 0.6rem 0; }
+  .price small { font-size: 0.9rem; font-weight: 400; color: var(--ink-soft); }
+  .card ul { list-style: none; padding: 0; margin: 1rem 0 1.5rem; flex: 1; }
+  .card ul li { padding: 0.4rem 0 0.4rem 1.5rem; position: relative; color: var(--ink-soft); font-size: 0.95rem; }
+  .card ul li::before {
+    content: "✓"; position: absolute; left: 0; color: var(--accent);
+    font-weight: 700;
+  }
+  .card .btn { width: 100%; text-align: center; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: center; }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-photo {
+    aspect-ratio: 4/5; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--yellow) 55%, var(--blue) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .about-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%);
+  }
+
+  /* TESTIMONIALS */
+  .quote-card {
+    background: white; border-radius: var(--radius); padding: 1.6rem;
+    box-shadow: var(--shadow);
+  }
+  .quote-card p { font-style: italic; color: var(--ink); margin-bottom: 1rem; }
+  .quote-author { display: flex; align-items: center; gap: 0.8rem; }
+  .quote-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600;
+  }
+  .quote-name { font-weight: 600; color: var(--ink); }
+  .quote-role { font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* FAQ */
+  details {
+    background: white; border-radius: 14px; padding: 1.1rem 1.3rem; margin-bottom: 0.8rem;
+    box-shadow: 0 4px 14px rgba(70,30,10,0.05); cursor: pointer;
+  }
+  details summary { font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform 0.2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0.8rem 0 0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--blue-dark); color: #d9e4f5; padding: 3rem 0 2rem; text-align: center;
+    position: relative;
+  }
+  footer::before {
+    content: ""; display: block; height: 6px; width: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 33%, #fff 33%, #fff 66%, var(--blue) 66%, var(--blue) 100%);
+    position: absolute; top: 0; left: 0;
+  }
+  footer a { color: var(--yellow); }
+  footer .logo { color: white; }
+  footer .logo span { color: var(--yellow); }
+  footer p { color: #9fb2cf; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Learn Spanish <span>PR</span></a>
+    <div class="nav-links">
+      <a href="#classes">Classes</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Students</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill">¡Saludos desde Puerto Rico! 🇵🇷</span>
+      <h1>Speak Spanish with confidence — with a Puerto Rican twist.</h1>
+      <p class="lead">Learn real, conversational Spanish from a native boricua. Whether you're starting from zero, prepping for a trip to la isla, or polishing your fluency — we'll build it together, one conversation at a time. ¡Wepa!</p>
+      <div class="cta-row">
+        <a href="#classes" class="btn btn-primary">See classes & book</a>
+        <a href="#about" class="btn btn-ghost">About me</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-text">¡Wepa!<small>Boricua Spanish, live</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- CLASSES -->
+<section id="classes">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill">Choose your path</span>
+      <h2>Classes for every learner</h2>
+      <p>Pick what fits your schedule and goals. All classes are taught live by me (except the self-paced course) — with personalized feedback, real conversation from day one, and a little Caribbean warmth woven in.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- Private Lessons -->
+      <div class="card">
+        <div class="card-emoji">🗣️</div>
+        <h3>1-on-1 Private Lessons</h3>
+        <p>Fully personalized lessons focused on your goals — conversation, grammar, pronunciation, or prep for your trip to PR.</p>
+        <div class="price">$37 <small>/ 50-min class</small></div>
+        <ul>
+          <li>Tailored to your level & goals</li>
+          <li>Flexible scheduling (Zoom)</li>
+          <li>Personalized notes & homework</li>
+          <li>Puerto Rican slang & culture included</li>
+          <li>Free 20-min trial available</li>
+        </ul>
+        <!-- TODO: Replace with your Stripe Payment Link -->
+        <a href="https://buy.stripe.com/REPLACE_WITH_PRIVATE_LESSON_LINK" class="btn btn-primary" target="_blank" rel="noopener">Book a lesson</a>
+      </div>
+
+      <!-- Packages (featured) -->
+      <div class="card featured">
+        <div class="card-emoji">📚</div>
+        <h3>10-Class Package</h3>
+        <p>The best way to build momentum. Ten 1-on-1 sessions at a nice discount — plus priority scheduling.</p>
+        <div class="price">$320 <small>/ 10 classes ($32 ea.)</small></div>
+        <ul>
+          <li>Save $50 vs. individual classes</li>
+          <li>Use within 4 months</li>
+          <li>Priority scheduling</li>
+          <li>Progress review every 5 classes</li>
+        </ul>
+        <!-- TODO: Replace with your Stripe Payment Link -->
+        <a href="https://buy.stripe.com/REPLACE_WITH_PACKAGE_LINK" class="btn btn-primary" target="_blank" rel="noopener">Get the 10-pack</a>
+      </div>
+
+      <!-- Group Classes -->
+      <div class="card">
+        <div class="card-emoji">👥</div>
+        <h3>Small Group Classes</h3>
+        <p>Learn alongside 3–5 other students at your level. Weekly 75-min sessions, same cohort — make friends while you learn.</p>
+        <div class="price">$120 <small>/ month (4 classes)</small></div>
+        <ul>
+          <li>Beginner, intermediate, advanced</li>
+          <li>Max 5 students per group</li>
+          <li>Weekly live sessions</li>
+          <li>Class materials included</li>
+        </ul>
+        <!-- TODO: Replace with your Stripe Payment Link -->
+        <a href="https://buy.stripe.com/REPLACE_WITH_GROUP_LINK" class="btn btn-primary" target="_blank" rel="noopener">Join a group</a>
+      </div>
+
+      <!-- Self-paced -->
+      <div class="card">
+        <div class="card-emoji">🎧</div>
+        <h3>Spanish Starter — Self-Paced</h3>
+        <p>My complete beginner course with a Puerto Rican flavor: 30+ video lessons, worksheets, and audio practice. Learn on your own time.</p>
+        <div class="price">$79 <small>/ lifetime access</small></div>
+        <ul>
+          <li>30+ bite-sized video lessons</li>
+          <li>Downloadable worksheets</li>
+          <li>Boricua pronunciation audio library</li>
+          <li>Lifetime updates</li>
+        </ul>
+        <!-- TODO: Replace with your Stripe Payment Link -->
+        <a href="https://buy.stripe.com/REPLACE_WITH_COURSE_LINK" class="btn btn-primary" target="_blank" rel="noopener">Buy the course</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-alt">
+  <div class="container about-grid">
+    <div class="about-photo" aria-hidden="true">👩🏽‍🏫</div>
+    <div>
+      <span class="pill">About your teacher</span>
+      <h2>¡Hola! Soy Zulimar — from Puerto Rico 🇵🇷</h2>
+      <p>I'm a native Puerto Rican Spanish speaker and certified language teacher with over 5 years of experience helping students from all over the world fall in love with español — and with la isla.</p>
+      <p>My classes are warm, patient, and built around real conversation — because the fastest way to learn a language is to start using it, even when you're not perfect (spoiler: nobody is). You'll pick up not just textbook Spanish, but the rhythm, slang, and culture of Puerto Rico along the way.</p>
+      <p>Whether your goal is to chat with family, travel confidently, or just finally "get it" — I'll meet you where you are and help you get where you want to go.</p>
+      <a href="#classes" class="btn btn-primary">See class options</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill">Student stories</span>
+      <h2>What students are saying</h2>
+    </div>
+    <div class="grid">
+      <div class="quote-card">
+        <p>"Zulimar made Spanish feel approachable for the first time. I went from 'un poco' to actually holding conversations with my Puerto Rican in-laws in three months!"</p>
+        <div class="quote-author">
+          <div class="quote-avatar">M</div>
+          <div>
+            <div class="quote-name">Marcus T.</div>
+            <div class="quote-role">Private lessons</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card">
+        <p>"The group classes are so fun. I look forward to them every week — and I'm learning way more than I did in a semester of college Spanish."</p>
+        <div class="quote-author">
+          <div class="quote-avatar">A</div>
+          <div>
+            <div class="quote-name">Aisha R.</div>
+            <div class="quote-role">Group classes</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card">
+        <p>"I booked Zulimar before my first trip to San Juan. By the time I landed I could actually order food, ask for directions, and joke around with locals. Game changer."</p>
+        <div class="quote-author">
+          <div class="quote-avatar">J</div>
+          <div>
+            <div class="quote-name">Jordan K.</div>
+            <div class="quote-role">Private lessons — travel prep</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-alt">
+  <div class="container" style="max-width: 760px;">
+    <div class="section-head">
+      <span class="pill">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+
+    <details>
+      <summary>Do I need any prior Spanish experience?</summary>
+      <p>Not at all! I teach absolute beginners all the way to advanced speakers. In our first class (or a free 20-min trial), we'll figure out your level and goals together.</p>
+    </details>
+    <details>
+      <summary>Will I learn "regular" Spanish or Puerto Rican Spanish?</summary>
+      <p>Both! You'll learn standard, universal Spanish grammar and vocabulary that'll serve you anywhere in the Spanish-speaking world — plus the sabor, slang, and rhythm of Puerto Rican Spanish, so you sound natural instead of textbook.</p>
+    </details>
+    <details>
+      <summary>How do the live classes work?</summary>
+      <p>All live classes are on Zoom. After you book, you'll get a confirmation email with scheduling and a link to pick your time. Easy as that.</p>
+    </details>
+    <details>
+      <summary>What's your cancellation policy?</summary>
+      <p>You can reschedule any private lesson up to 24 hours before the class, no charge. Packages are non-refundable after the first class, but you have 4 months to use them.</p>
+    </details>
+    <details>
+      <summary>What payment methods do you accept?</summary>
+      <p>All payments are handled securely through Stripe — credit/debit cards, Apple Pay, and Google Pay all work.</p>
+    </details>
+    <details>
+      <summary>Can I get an invoice for reimbursement?</summary>
+      <p>Of course. Stripe will send you a receipt automatically, and I can provide a formal invoice on request.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="container" style="text-align: center; max-width: 640px;">
+    <h2>Ready to start speaking Spanish?</h2>
+    <p>Book a free 20-minute trial class — no commitment, just a chance to meet and see if we're a good fit.</p>
+    <!-- TODO: Replace with your booking/email link -->
+    <a href="mailto:zulimar.miranda@gmail.com?subject=Free trial class" class="btn btn-primary">Book a free trial</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#" class="logo">Learn Spanish <span>PR</span></a>
+    <p style="margin-top: 1rem;">Questions? Email <a href="mailto:zulimar.miranda@gmail.com">zulimar.miranda@gmail.com</a></p>
+    <p>© <span id="year"></span> Learn Spanish PR · Hecho con ❤️ desde Puerto Rico 🇵🇷</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
